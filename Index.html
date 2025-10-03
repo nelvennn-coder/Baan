@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbits Engine</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #ff0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 600px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile {
+            background-color: rgba(255, 255, 0, 0.1);
+            border: 1px solid #ff0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .target-number, .select-bug {
+            margin-bottom: 20px;
+        }
+
+        .target-number input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ff0;
+            background-color: #333;
+            color: #ff0;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .select-bug select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ff0;
+            background-color: #333;
+            color: #ff0;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .button-container button {
+            padding: 10px 20px;
+            background-color: #ff0;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Tambahan untuk tampilan menu bawah */
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            background-color: #111;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .bottom-menu a {
+            color: #ff0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Orbits Engine</h1>
+        </div>
+
+        <div class="profile">
+            <img src="https://files.catbox.moe/wnth6z.png" alt="Profile Image">
+            <p>Baan</p>
+            <p>Role: RESELLER Exp: 2025-10-10</p>
+        </div>
+
+        <div class="target-number">
+            <label for="targetNumber">Target Number</label>
+            <input type="BERHASIL MENGIRIM BUG" id="targetNumber" placeholder="e.g. +62xxxxxxxxxx">
+        </div>
+
+        <div class="select-bug">
+            <label for="bugType">Select Bug</label>
+            <select id="bugType">
+                <option value="orbit_delay_hard">Orbit Delay Hard [Makan Sender]</option>
+                <option value="orbits_delay_phase">Orbits Delay Phase [Lengket 2jam]</option>
+                <option value="orbits_delay_medium">Orbits Delay Medium [Medium Type]</option>
+                <option value="orbits_invis_iphone_fc">Orbits Invis Iphone FC</option>
+                <option value="orbits_spam_call">Orbits Spam Call</option>
+                <option value="orbits_crash_ui">Orbits Crash Ui</option>
+            </select>
+        </div>
+
+        <div class="button-container">
+            <button onclick="sendMessage()">Send Message</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2024 Orbits Engine</p>
+    </div>
+
+    <!-- Menu bawah -->
+    <div class="bottom-menu">
+        <a href="#">Home</a>
+        <a href="#">Bug</a>
+        <a href="#">Prast</a>
+        <a href="#">⚡</a>
+        <a href="#">✉️</a>
+    </div>
+
+    <script>
+        function sendMessage() {
+            var targetNumber = document.getElementById("targetNumber").value;
+            var bugType = document.getElementById("bugType").value;
+
+            // Lakukan validasi sederhana
+            if (!targetNumber) {
+                alert("Please enter the target number.");
+                return;
+            }
+
+            // Di sini, Anda bisa menambahkan kode untuk mengirim pesan ke server
+            // Misalnya, menggunakan fetch API
+            fetch('/api/BERHASIL MENGIRIM BUG', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    targetNumber: targetNumber,
+                    bugType: bugType
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message); // Tampilkan pesan dari server
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('jeda 5menit.');
+            });
+
+            alert("Message sent to " + targetNumber + " (" + bugType + ")");
+        }
+    </script>
+</body>
+</html>
